@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — NEXORA</title>
+    <meta name="description" content="Create your free NEXORA student account to enroll in courses and track your learning progress." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="signup">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand-mark" aria-label="NEXORA Home">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#171F32" stroke="rgba(139,92,246,0.5)" />
+            <path d="M10 25V11L18 19L26 11V25" stroke="url(#brandGradSignup)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGradSignup" x1="10" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>NEXORA</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link">Home</a></li>
+            <li><a href="/courses.html" class="nav-link">Explore Courses</a></li>
+            <li><a href="/index.html#categories" class="nav-link">Categories</a></li>
+            <li><a href="/index.html#about" class="nav-link">About Us</a></li>
+            <li><a href="/index.html#pricing" class="nav-link">Pricing</a></li>
+            <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions" data-auth-actions>
+          <a href="/login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="/signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobileNavToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/courses.html">Explore Courses</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions" data-auth-actions-mobile>
+        <a href="/login.html" class="btn btn-secondary btn-full">Login</a>
+        <a href="/signup.html" class="btn btn-primary btn-full">Sign Up</a>
+      </div>
+    </div>
+
+    <main class="auth-page">
+      <section class="auth-card fade-in" aria-labelledby="signupHeading">
+        <h1 id="signupHeading">Create Your Account</h1>
+        <p class="auth-subtitle">Start learning with structured courses, lesson tracking, and completion certificates.</p>
+
+        <div id="signupAlert" class="form-alert" role="alert"></div>
+
+        <form id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="signupName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="signupName"
+              name="name"
+              class="input-control"
+              placeholder="e.g. Ananya Rao"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="signupEmail"
+              name="email"
+              class="input-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword" class="form-label">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="signupPassword"
+                name="password"
+                class="input-control"
+                placeholder="Minimum 8 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button type="button" class="password-toggle" data-toggle-password="signupPassword">Show</button>
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="signupSubmitBtn">Create Account</button>
+        </form>
+
+        <p class="auth-footer">
+          Already have an account? <a href="/login.html">Log in here</a>
+        </p>
+      </section>
+    </main>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

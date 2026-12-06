@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard — NEXORA</title>
+    <meta name="description" content="Manage your enrolled NEXORA courses, resume lessons, and track your completion progress." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand-mark" aria-label="NEXORA Home">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#171F32" stroke="rgba(139,92,246,0.5)" />
+            <path d="M10 25V11L18 19L26 11V25" stroke="url(#brandGradDash)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGradDash" x1="10" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>NEXORA</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link">Home</a></li>
+            <li><a href="/courses.html" class="nav-link">Explore Courses</a></li>
+            <li><a href="/index.html#categories" class="nav-link">Categories</a></li>
+            <li><a href="/index.html#pricing" class="nav-link">Pricing</a></li>
+            <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions" data-auth-actions>
+          <a href="/dashboard.html" class="btn btn-secondary btn-sm">Dashboard</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="navLogoutBtn">Logout</button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobileNavToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/courses.html">Explore Courses</a></li>
+        <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions" data-auth-actions-mobile>
+        <button type="button" class="btn btn-secondary btn-full" data-logout-trigger>Logout</button>
+      </div>
+    </div>
+
+    <main>
+      <section class="dashboard-header">
+        <div class="container">
+          <div class="dashboard-top">
+            <div>
+              <p class="section-kicker" id="dashPlanText">NEXORA Student Workspace</p>
+              <h1 class="section-title" id="dashWelcomeTitle">Welcome back</h1>
+              <p class="section-subtitle" id="dashSubtitle">Loading your enrolled courses and progress...</p>
+            </div>
+            <div>
+              <a href="/courses.html" class="btn btn-primary btn-sm">Browse More Courses</a>
+            </div>
+          </div>
+
+          <div class="dashboard-stats-grid" aria-label="Learning statistics">
+            <article class="dash-stat-card">
+              <div class="dash-stat-label">Enrolled Courses</div>
+              <div class="dash-stat-value tabular-nums" id="dashStatEnrolled">0</div>
+            </article>
+            <article class="dash-stat-card">
+              <div class="dash-stat-label">Completed Courses</div>
+              <div class="dash-stat-value tabular-nums" id="dashStatCompleted">0</div>
+            </article>
+            <article class="dash-stat-card">
+              <div class="dash-stat-label">Lessons Completed</div>
+              <div class="dash-stat-value tabular-nums" id="dashStatLessons">0</div>
+            </article>
+            <article class="dash-stat-card">
+              <div class="dash-stat-label">Average Progress</div>
+              <div class="dash-stat-value tabular-nums" id="dashStatAvgProgress">0%</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Continue Learning Spotlight -->
+          <div id="continueLearningSection"></div>
+
+          <div class="dashboard-split">
+            <div>
+              <div class="section-header" style="margin-bottom: 24px;">
+                <div>
+                  <h2 style="font-size: 1.5rem;">Enrolled Courses</h2>
+                  <p style="color: var(--text-secondary); font-size: 0.92rem;">Track module completion across every active course.</p>
+                </div>
+              </div>
+              <div id="enrolledCoursesContainer"></div>
+            </div>
+
+            <aside>
+              <div class="detail-panel">
+                <h2>Recently Accessed</h2>
+                <div id="recentCoursesContainer"></div>
+              </div>
+
+              <div class="detail-panel">
+                <h2>Completed Courses & Certificates</h2>
+                <div id="completedCoursesContainer"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>© 2026 NEXORA Learning Platform · Learn Beyond Limits.</p>
+          <div class="social-links">
+            <a href="/courses.html">Explore Courses</a>
+            <a href="/contact.html">Support</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA",
+  "description": "Learn Beyond Limits — Full-stack online learning platform with curated engineering & design courses, SQLite persistence, and student progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

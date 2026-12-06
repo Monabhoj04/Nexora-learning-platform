@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#0A0F1F"/>
+  <defs>
+    <radialGradient id="cy1" cx="0.5" cy="0.48" r="0.55">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0A0F1F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cy1)"/>
+  <circle cx="400" cy="300" r="195" stroke="rgba(56,189,248,0.16)" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <circle cx="400" cy="300" r="145" stroke="rgba(139,92,246,0.28)" stroke-width="1.5"/>
+  <path d="M400 135L535 190V305C535 390 475 452 400 478C325 452 265 390 265 305V190L400 135Z" fill="#141C32" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M400 175L498 215V302C498 366 455 412 400 432C345 412 302 366 302 302V215L400 175Z" fill="#1B2542" stroke="rgba(139,92,246,0.5)" stroke-width="1.5"/>
+  <rect x="364" y="284" width="72" height="58" rx="10" fill="#8B5CF6" fill-opacity="0.28" stroke="#38BDF8" stroke-width="2"/>
+  <path d="M378 284V266C378 253.85 387.85 244 400 244C412.15 244 422 253.85 422 266V284" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="400" cy="313" r="6" fill="#38BDF8"/>
+</svg>

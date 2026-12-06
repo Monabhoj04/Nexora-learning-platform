@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Courses — NEXORA</title>
+    <meta name="description" content="Search and filter industry-relevant courses across AI, Web Development, Data Science, Cybersecurity, and Design." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="courses">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/index.html" class="brand-mark" aria-label="NEXORA Home">
+          <svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#171F32" stroke="rgba(139,92,246,0.5)" />
+            <path d="M10 25V11L18 19L26 11V25" stroke="url(#brandGradCourses)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="brandGradCourses" x1="10" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>NEXORA</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="/index.html" class="nav-link">Home</a></li>
+            <li><a href="/courses.html" class="nav-link active" aria-current="page">Explore Courses</a></li>
+            <li><a href="/index.html#categories" class="nav-link">Categories</a></li>
+            <li><a href="/index.html#about" class="nav-link">About Us</a></li>
+            <li><a href="/index.html#pricing" class="nav-link">Pricing</a></li>
+            <li><a href="/contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions" data-auth-actions>
+          <a href="/login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="/signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobileNavToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/courses.html" class="active">Explore Courses</a></li>
+        <li><a href="/index.html#categories">Categories</a></li>
+        <li><a href="/index.html#about">About Us</a></li>
+        <li><a href="/index.html#pricing">Pricing</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-nav-actions" data-auth-actions-mobile>
+        <a href="/login.html" class="btn btn-secondary btn-full">Login</a>
+        <a href="/signup.html" class="btn btn-primary btn-full">Sign Up</a>
+      </div>
+    </div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Complete Catalog</p>
+            <h1 class="section-title">Explore Courses</h1>
+            <p class="section-subtitle">
+              Search by keyword, filter by discipline, or narrow down by difficulty level.
+            </p>
+          </div>
+          <div class="font-mono" id="coursesResultCount" style="color: var(--text-secondary); font-size: 0.92rem;">
+            Loading courses...
+          </div>
+        </div>
+
+        <form class="filter-bar" id="catalogFilterForm" aria-label="Course catalog filters">
+          <div>
+            <label for="catalogSearchInput" class="sr-only">Search courses</label>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              class="input-control"
+              placeholder="Search Python, AI, Java, UI/UX..."
+            />
+          </div>
+          <div>
+            <label for="catalogCategoryFilter" class="sr-only">Category filter</label>
+            <select id="catalogCategoryFilter" class="select-control">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+          <div>
+            <label for="catalogLevelFilter" class="sr-only">Level filter</label>
+            <select id="catalogLevelFilter" class="select-control">
+              <option value="All">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <button type="button" id="catalogResetBtn" class="btn btn-ghost btn-sm">Reset</button>
+        </form>
+
+        <div class="courses-grid" id="catalogCoursesGrid">
+          <!-- Populated dynamically via /api/courses -->
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>© 2026 NEXORA Learning Platform · Learn Beyond Limits.</p>
+          <div class="social-links">
+            <a href="/index.html">Home</a>
+            <a href="/contact.html">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
